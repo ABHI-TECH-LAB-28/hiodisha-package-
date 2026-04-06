@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 25% 97%;
+    --foreground: 15 30% 12%;
+    --card: 30 20% 95%;
+    --card-foreground: 15 30% 12%;
+    --popover: 30 25% 97%;
+    --popover-foreground: 15 30% 12%;
+    --primary: 8 72% 50%;
+    --primary-foreground: 30 25% 97%;
+    --secondary: 30 80% 55%;
+    --secondary-foreground: 15 30% 12%;
+    --muted: 30 15% 90%;
+    --muted-foreground: 15 10% 45%;
+    --accent: 42 85% 55%;
+    --accent-foreground: 15 30% 12%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 30 20% 85%;
+    --input: 30 20% 85%;
+    --ring: 8 72% 50%;
+    --radius: 0.75rem;
+
+    --temple-red: 8 72% 50%;
+    --saffron: 25 90% 55%;
+    --golden: 42 85% 55%;
+    --terracotta: 15 60% 45%;
+    --sand: 35 30% 88%;
+    --deep-maroon: 0 50% 25%;
+    --cream: 38 40% 92%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 15 20% 8%;
+    --foreground: 30 20% 92%;
+    --card: 15 20% 12%;
+    --card-foreground: 30 20% 92%;
+    --popover: 15 20% 8%;
+    --popover-foreground: 30 20% 92%;
+    --primary: 8 72% 50%;
+    --primary-foreground: 30 25% 97%;
+    --secondary: 30 80% 55%;
+    --secondary-foreground: 30 25% 97%;
+    --muted: 15 15% 18%;
+    --muted-foreground: 30 10% 60%;
+    --accent: 42 85% 55%;
+    --accent-foreground: 15 30% 12%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 15 15% 20%;
+    --input: 15 15% 20%;
+    --ring: 8 72% 50%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-wide;
+  }
+}
+
+@layer components {
+  .gradient-primary {
+    @apply bg-gradient-to-r from-primary via-secondary to-accent;
+  }
+  .gradient-warm {
+    background: linear-gradient(135deg, hsl(var(--temple-red)), hsl(var(--saffron)), hsl(var(--golden)));
+  }
+  .gradient-hero {
+    background: linear-gradient(180deg, hsl(var(--deep-maroon)) 0%, hsl(var(--temple-red) / 0.7) 40%, transparent 100%);
+  }
+  .gradient-dark-overlay {
+    background: linear-gradient(180deg, hsl(var(--foreground) / 0.6) 0%, hsl(var(--foreground) / 0.3) 50%, hsl(var(--foreground) / 0.7) 100%);
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--temple-red)), hsl(var(--golden)));
+  }
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--golden)), hsl(42 90% 70%), hsl(var(--golden)));
+  }
+  .glass-card {
+    @apply backdrop-blur-md border;
+    background: hsl(var(--background) / 0.85);
+  }
+  .hover-lift {
+    @apply transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl;
+  }
+  .section-padding {
+    @apply py-20 md:py-28 px-4 md:px-8;
+  }
+
+  /* Cultural decorative border inspired by temple patterns */
+  .temple-border {
+    border-image: linear-gradient(90deg, hsl(var(--temple-red)), hsl(var(--golden)), hsl(var(--temple-red))) 1;
+  }
+  .temple-divider {
+    @apply relative;
+  }
+  .temple-divider::after {
+    content: "◆";
+    @apply absolute left-1/2 -translate-x-1/2 -bottom-3 text-primary text-xs;
+  }
+
+  /* Ornamental top border for sections */
+  .ornate-top {
+    @apply relative;
+  }
+  .ornate-top::before {
+    content: "";
+    @apply absolute top-0 left-1/2 -translate-x-1/2 w-32 h-1 rounded-full;
+    background: linear-gradient(90deg, transparent, hsl(var(--golden)), hsl(var(--temple-red)), hsl(var(--golden)), transparent);
+  }
+
+  /* Pattachitra-inspired corner flourish */
+  .cultural-card {
+    @apply relative overflow-hidden;
+  }
+  .cultural-card::before {
+    content: "";
+    @apply absolute top-0 right-0 w-20 h-20 opacity-10;
+    background: radial-gradient(circle at top right, hsl(var(--golden)), transparent 70%);
+  }
+  .cultural-card::after {
+    content: "";
+    @apply absolute bottom-0 left-0 w-20 h-20 opacity-10;
+    background: radial-gradient(circle at bottom left, hsl(var(--temple-red)), transparent 70%);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+body {
+  font-family: 'Poppins', sans-serif;
+}
